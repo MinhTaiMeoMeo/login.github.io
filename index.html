@@ -370,17 +370,17 @@ body.theme-returning .demo-btn.active { background: #ede9ff; color: #4c1d95; }
   </div>
 
   <div class="field">
-    <label>Email hoặc Số điện thoại</label>
-    <input type="text" placeholder="bạn@email.com hoặc 0912 345 678" />
-  </div>
+  <label>Email hoặc Số điện thoại</label>
+  <input type="text" id="email" placeholder="bạn@email.com hoặc 0912 345 678" />
+</div>
 
-  <div class="field">
-    <div class="pw-row">
-      <label style="margin-bottom:0">Mật khẩu</label>
-      <a href="#" class="forgot">Quên mật khẩu?</a>
-    </div>
-    <input type="password" placeholder="Nhập mật khẩu của bạn" />
+<div class="field">
+  <div class="pw-row">
+    <label style="margin-bottom:0">Mật khẩu</label>
+    <a href="#" class="forgot">Quên mật khẩu?</a>
   </div>
+  <input type="password" id="password" placeholder="Nhập mật khẩu của bạn" />
+</div>
 
   <button class="btn-login" id="btn-login">🚀 Đăng nhập và học thôi!</button>
 
@@ -479,6 +479,38 @@ function autoDetect() {
 
 // Comment out autoDetect so demo switcher works from scratch
 // autoDetect();
+// --- LOGIC ĐĂNG NHẬP VÀ CHUYỂN TRANG ---
+const loginBtn = document.getElementById('btn-login');
+
+loginBtn.addEventListener('click', function() {
+    // Lấy giá trị người dùng nhập
+    const emailValue = document.getElementById('email').value;
+    const passValue = document.getElementById('password').value;
+
+    // Kiểm tra cơ bản
+    if (emailValue === "" || passValue === "") {
+        alert("Bạn ơi, nhập đủ Email và Mật khẩu đã nhé! ✨");
+        return;
+    }
+
+    // Giả lập kiểm tra tài khoản (Sau này bạn sẽ thay bằng dữ liệu từ Server)
+    if (emailValue === "admin@gmail.com" && passValue === "123456") {
+        // Lưu trạng thái đã đăng nhập
+        localStorage.setItem("isLoggedIn", "true");
+        
+        // Thay đổi nút để tạo hiệu ứng đang xử lý
+        this.innerHTML = "Đang kết nối... 🚀";
+        this.style.opacity = "0.7";
+        this.style.pointerEvents = "none";
+
+        // Chờ 1 giây rồi chuyển trang
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 1000);
+    } else {
+        alert("Hình như sai thông tin rồi. Thử lại với admin@gmail.com / 123456 xem sao!");
+    }
+});
 </script>
 </body>
 </html>
